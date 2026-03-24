@@ -1,0 +1,43 @@
+# Development Profile Configuration
+spring:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  # Disable OAuth2 for development (no client IDs configured)
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
+
+  # Redis password for development
+  data:
+    redis:
+      password: redis_password
+
+  mail:
+    host: localhost
+    port: 1025
+    # For development, use MailHog or similar SMTP testing tool
+
+# Use symmetric key for development (RSA for production)
+jwt:
+  # Development secret key - DO NOT USE IN PRODUCTION
+  # Base64 encoded: "dev-secret-key-for-jwt-signing-min-512-bits-required-here-padding-extra!!"
+  secret: ZGV2LXNlY3JldC1rZXktZm9yLWp3dC1zaWduaW5nLW1pbi01MTItYml0cy1yZXF1aXJlZC1oZXJlLXBhZGRpbmctZXh0cmEhIQ==
+
+logging:
+  level:
+    root: INFO
+    com.enterprise.auth: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# Disable some security features for easier development
+security:
+  rate-limit:
+    enabled: false
+  brute-force:
+    max-attempts: 10
+  ip-whitelist:
+    enabled: false

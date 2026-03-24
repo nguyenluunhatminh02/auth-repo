@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Booking Confirmed</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; }
+        .header { background: linear-gradient(135deg, #667eea, #764ba2); padding: 32px; text-align: center; }
+        .header h1 { color: #fff; margin: 0; font-size: 24px; }
+        .header .icon { font-size: 48px; margin-bottom: 12px; }
+        .content { padding: 32px; }
+        .ticket-card { background: #f8f9fa; border: 2px dashed #667eea; border-radius: 8px; padding: 24px; margin: 16px 0; }
+        .ticket-card h3 { margin-top: 0; color: #333; }
+        .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .label { color: #666; font-size: 14px; }
+        .value { color: #333; font-weight: 600; font-size: 14px; }
+        .total { font-size: 18px; color: #667eea; font-weight: 700; margin-top: 16px; }
+        .footer { background: #f8f9fa; padding: 24px 32px; text-align: center; color: #888; font-size: 12px; }
+        .btn { display: inline-block; background: #667eea; color: #fff; padding: 12px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 16px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="icon">🎫</div>
+        <h1>Booking Confirmed!</h1>
+    </div>
+    <div class="content">
+        <p th:text="'Hi ' + ${userName} + ','">Hi User,</p>
+        <p>Great news! Your tickets have been confirmed. Here are your booking details:</p>
+
+        <div class="ticket-card">
+            <h3 th:text="${eventName}">Taylor Swift - The Eras Tour</h3>
+            <div class="detail-row">
+                <span class="label">Venue</span>
+                <span class="value" th:text="${venueName}">Madison Square Garden</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Date</span>
+                <span class="value" th:text="${eventDate}">March 15, 2025</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Tickets</span>
+                <span class="value" th:text="${ticketCount} + ' ticket(s)'">2 ticket(s)</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Seats</span>
+                <span class="value" th:text="${seatInfo}">Section A, Row 3, Seats 15-16</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Reservation ID</span>
+                <span class="value" th:text="${reservationId}">abc-123</span>
+            </div>
+            <div class="total" th:text="'Total: $' + ${totalAmount}">Total: $450.00</div>
+        </div>
+
+        <p>Please save or screenshot this email as your booking confirmation.</p>
+        <a class="btn" th:href="${viewTicketsUrl}">View My Tickets</a>
+    </div>
+    <div class="footer">
+        <p>You're receiving this because you purchased tickets on our platform.</p>
+        <p th:text="${supportEmail}">support@example.com</p>
+    </div>
+</div>
+</body>
+</html>

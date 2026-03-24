@@ -1,0 +1,38 @@
+# Production Profile Configuration
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        generate_statistics: false
+
+  thymeleaf:
+    cache: true
+
+# All sensitive values should come from environment variables
+jwt:
+  private-key: ${JWT_PRIVATE_KEY}
+  public-key: ${JWT_PUBLIC_KEY}
+
+logging:
+  level:
+    root: WARN
+    com.enterprise.auth: INFO
+    org.springframework.security: WARN
+    org.hibernate: WARN
+
+security:
+  rate-limit:
+    enabled: true
+  brute-force:
+    max-attempts: 5
+  ip-whitelist:
+    enabled: ${IP_WHITELIST_ENABLED:false}
+
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never

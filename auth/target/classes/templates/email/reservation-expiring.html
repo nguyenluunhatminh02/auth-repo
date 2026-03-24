@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Reservation Expiring</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; }
+        .header { background: linear-gradient(135deg, #f093fb, #f5576c); padding: 32px; text-align: center; }
+        .header h1 { color: #fff; margin: 0; font-size: 24px; }
+        .header .icon { font-size: 48px; margin-bottom: 12px; }
+        .content { padding: 32px; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .timer { font-size: 32px; font-weight: 700; color: #f5576c; text-align: center; margin: 16px 0; }
+        .footer { background: #f8f9fa; padding: 24px 32px; text-align: center; color: #888; font-size: 12px; }
+        .btn { display: inline-block; background: #f5576c; color: #fff; padding: 12px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 16px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="icon">⏰</div>
+        <h1>Your Reservation is Expiring!</h1>
+    </div>
+    <div class="content">
+        <p th:text="'Hi ' + ${userName} + ','">Hi User,</p>
+
+        <div class="warning-box">
+            <p><strong>Your reservation for <span th:text="${eventName}">Taylor Swift</span> will expire soon.</strong></p>
+            <p>Please complete your payment to secure your tickets.</p>
+        </div>
+
+        <div class="timer" th:text="${remainingMinutes} + ' minutes remaining'">5 minutes remaining</div>
+
+        <p>If you don't complete the checkout, your seats will be released back to the public.</p>
+        
+        <div style="text-align:center;">
+            <a class="btn" th:href="${checkoutUrl}">Complete Payment Now</a>
+        </div>
+    </div>
+    <div class="footer">
+        <p th:text="${supportEmail}">support@example.com</p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  mail:
+    host: localhost
+    port: 1025
+    username: test
+    password: test
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: test-client-id
+            client-secret: test-client-secret
+          microsoft:
+            client-id: test-client-id
+            client-secret: test-client-secret
+
+# Custom OAuth2 properties for OAuth2Config
+oauth2:
+  google:
+    client-id: test-google-client-id
+    client-secret: test-google-client-secret
+  microsoft:
+    client-id: test-microsoft-client-id
+    client-secret: test-microsoft-client-secret
+    tenant-id: test-tenant-id
+
+jwt:
+  secret: dGVzdC1zZWNyZXQta2V5LXRoYXQtaXMtbG9uZy1lbm91Z2gtZm9yLWhzNTEyLWFsZ29yaXRobS10ZXN0aW5nLWFuZC1uZWVkcy10by1iZS1hdC1sZWFzdC02NC1ieXRlcw==
+  issuer: auth-service-test
+  access-token:
+    expiration: 900000
+  refresh-token:
+    expiration: 604800000
+
+app:
+  name: auth-service-test
+  base-url: http://localhost:8080
+
+security:
+  password:
+    min-length: 8
+    require-uppercase: true
+    require-lowercase: true
+    require-digit: true
+    require-special: true
+    history-count: 5
+  brute-force:
+    max-attempts: 5
+    lock-duration-minutes: 30
+  device:
+    max-devices: 3
+  session:
+    max-sessions: 3
+  rate-limit:
+    requests-per-minute: 100
+    requests-per-hour: 1000
+  jwt:
+    access-token-expiration: 900000
+    refresh-token-expiration: 604800000
+
+logging:
+  level:
+    root: WARN
+    com.enterprise.auth: INFO

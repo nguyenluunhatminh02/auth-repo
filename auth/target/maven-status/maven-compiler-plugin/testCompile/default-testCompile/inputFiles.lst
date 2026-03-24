@@ -1,0 +1,14 @@
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\controller\AuthControllerTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\security\JwtTokenProviderTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\controller\DeviceControllerTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\config\TestConfig.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\service\MfaServiceTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\service\PasswordServiceTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\integration\AuthenticationIntegrationTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\AuthApplicationTests.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\controller\MfaControllerTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\repository\UserRepositoryTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\service\DeviceServiceTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\service\LoginAttemptServiceTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\security\UserPrincipalTest.java
+c:\project\lamquenjava\booking\auth\src\test\java\com\enterprise\auth\service\TokenServiceTest.java
